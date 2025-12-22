@@ -7,7 +7,7 @@
 using namespace std;
 
 
-class CampusConnectApp 
+class CampusConnectApp
 {
 private:
 
@@ -21,10 +21,10 @@ public:
 
     void run() {
         int choice = 0;
-        while (choice != 4)
+        while (choice != 6) 
         {
-            ui.header();
-            choice = ui.mainMenu();
+            ui.displayHeader(); 
+            choice = ui.displayMainMenu(); 
 
             if (choice == 1)
             {
@@ -32,19 +32,15 @@ public:
             }
             else if (choice == 2)
             {
-                ui.display("My Friends List", user.friends);
+                ui.displayList("My Friends List", user.friends);
             }
             else if (choice == 3)
             {
-                ui.display("Blocked List", user.blocked);
+                ui.displayList("Blocked List", user.blocked); 
             }
-            else if (choice == 4)
+            else if (choice == 6)
             {
                 cout << "Exiting system... Goodbye!\n";
-            }
-            else
-            {
-                cout << "Invalid Selection! Try again.\n";
             }
         }
     }
