@@ -32,8 +32,7 @@ public:
 
         // استخدام iterator للمرور على الطلبات ومسحها بعد القرار
         for (auto it = requests.begin(); it != requests.end(); ) {
-            int action = ui.requestDecision(it->getName());
-
+            int action = ui.handleFriendRequest(it->getName(), it->getID());
             if (action == 1) {
                 service.addAsFriend(user, *it);
                 cout << "Done! Friend added. \n";
@@ -49,4 +48,5 @@ public:
         }
     }
 };
+
 
